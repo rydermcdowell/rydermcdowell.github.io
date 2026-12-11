@@ -1,0 +1,168 @@
+/* Slide deck viewer: used by _includes/slide-deck.html */
+.sd {
+  --sd-accent: #3333b2;            /* Beamer Madrid blue */
+  --sd-line: rgba(127, 127, 127, .35);
+  position: relative;
+  margin: 1.5rem 0;
+  outline: none;
+  color: inherit;
+  font: inherit;
+}
+.sd:focus-visible { outline: 2px solid var(--sd-accent); outline-offset: 4px; }
+
+.sd-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--sd-line);
+  container-type: inline-size;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.sd .sd-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  visibility: hidden;
+}
+.sd .sd-slide.is-active { visibility: visible; }
+.sd .sd-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #fff;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.sd .sd-video {
+  position: absolute;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  object-fit: fill;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Small restart / pause buttons under each animation */
+.sd .sd-vctl {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  gap: .9cqw;
+}
+.sd .sd-vbtn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: max(22px, 2.6cqw);
+  height: max(22px, 2.6cqw);
+  border-radius: 50%;
+  border: 1px solid #c8c8d8;
+  background: #fff;
+  color: #55557a;
+  cursor: pointer;
+  opacity: .75;
+  transition: opacity .15s, color .15s, border-color .15s;
+}
+.sd .sd-vbtn:hover, .sd .sd-vbtn:focus-visible { opacity: 1; color: var(--sd-accent); border-color: var(--sd-accent); }
+.sd .sd-vbtn:focus-visible { outline: 2px solid var(--sd-accent); outline-offset: 1px; }
+.sd .sd-vbtn svg { width: 58%; height: 58%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sd .sd-vbtn .sd-i-play { fill: currentColor; stroke-width: 1.5; }
+.sd .sd-vbtn .sd-i-play { display: none; }
+.sd .sd-vbtn.is-paused .sd-i-play { display: inline; }
+.sd .sd-vbtn.is-paused .sd-i-pause { display: none; }
+
+/* Progress + toolbar */
+.sd-progress { height: 3px; background: var(--sd-line); }
+.sd-progress-bar { height: 100%; background: var(--sd-accent); transition: width .2s ease; }
+.sd-bar {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding-top: .6rem;
+  font-size: .95rem;
+  line-height: 1;
+}
+.sd-spacer { flex: 1; }
+.sd-count { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; }
+.sd .sd-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 .55rem;
+  border: 1px solid var(--sd-line);
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  cursor: pointer;
+  text-decoration: none;
+}
+.sd .sd-btn[hidden] { display: none; }
+.sd .sd-btn:hover { border-color: currentColor; }
+.sd .sd-btn:focus-visible { outline: 2px solid var(--sd-accent); outline-offset: 2px; }
+.sd .sd-btn:disabled { opacity: .35; cursor: default; border-color: var(--sd-line); }
+.sd .sd-btn svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sd .sd-i-exit { display: none; }
+.sd.is-fs .sd-i-exit { display: inline; }
+.sd.is-fs .sd-i-enter { display: none; }
+
+/* Full screen: slide fills the screen, toolbar fades in on mouse move */
+.sd.is-fs {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  color: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sd.is-fs .sd-stage {
+  width: min(100vw, calc(100vh * 16 / 9));
+  border: 0;
+}
+.sd.is-fs .sd-progress { position: absolute; left: 0; right: 0; bottom: 0; }
+.sd.is-fs .sd-bar {
+  position: absolute;
+  left: 0; right: 0; bottom: 3px;
+  padding: .75rem 1rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .7));
+  opacity: 0;
+  transition: opacity .3s;
+}
+.sd.is-fs.show-bar .sd-bar, .sd.is-fs .sd-bar:focus-within { opacity: 1; }
+.sd.is-fs .sd-btn { border-color: rgba(255, 255, 255, .35); }
+.sd.is-fs.hide-cursor, .sd.is-fs.hide-cursor .sd-stage { cursor: none; }
+
+/* Text of each slide, for screen readers and search engines */
+.sd .sd-sr {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: normal;
+  border: 0;
+}

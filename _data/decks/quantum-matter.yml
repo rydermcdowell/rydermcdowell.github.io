@@ -1,0 +1,304 @@
+# Slide deck data for {% include slide-deck.html deck="quantum-matter" %}
+# path: folder under your site that holds the slide images, videos and PDF.
+# videos: x, y, w, h are the video's position on the slide, in % of slide width/height.
+title: 'Quantum Matter: How complex phenomena emerge from simple rules'
+path: /assets/decks/quantum-matter/
+pdf: quantum-matter.pdf
+slides:
+- image: slides/slide-01.webp
+  title: Quantum Matter
+  text: |-
+    Quantum Matter
+    How complex phenomena emerge from simple rules
+
+    Ryder McDowell
+    University of Chicago
+
+    02/28/2026
+- image: slides/slide-02.webp
+  title: Introduction
+  text: |-
+    Introduction
+
+    What is this talk about?
+    What is emergence?
+    Central question: How do we get
+    complex large-scale behavior from
+    simple local rules?
+    How do we classify different phases of
+    matter?
+    How is this different for quantum
+    matter?
+- image: slides/slide-03.webp
+  title: Emergence
+  text: |-
+    Emergence
+    Q: What is this?
+  videos:
+  - src: video/zoom-out.mp4
+    label: 'Animation: zooming out from individual tiles to reveal the larger picture they form'
+    x: 37.97
+    y: 29.723
+    w: 24.059
+    h: 42.772
+- image: slides/slide-04.webp
+  title: Emergence
+  text: |-
+    Emergence
+
+    Real-world examples of emergent phenomena:
+    Walking down a school hallway and people end up walking in lanes
+    Applause in a room starts to sync
+    Slime mold maze solving (show video)
+- image: slides/slide-05.webp
+  title: What is Emergence
+  text: |-
+    What is Emergence
+
+    Emergence = the process where complex patterns and properties arise from the simple,
+    collective interactions of a system’s components, which cannot be predicted by studying the
+    parts in isolation
+
+    How does this happen?
+- image: slides/slide-06.webp
+  title: Central Question
+  text: |-
+    Central Question
+
+    How can we get such complex behavior from simple local rules?
+    Let’s start with the simplest possible setting to see this in action: A line of tiles.
+
+    We’ll say a tile is on if it’s black and off if it’s white.
+    ”on”
+- image: slides/slide-07.webp
+  title: Central Question
+  text: |-
+    Central Question
+    To answer this question, we need to understand what I mean by ”simple local rule”
+    Here’s an example of a rule
+
+    In words: If the tile on the left is white, our center tile is black, and the tile on the right is
+    white, then we leave the center tile black. Here’s how we interpret this:
+    The green outlined center tile in line one is the one we want to change
+    The red outlined tile tells us how to change the green one
+    The neighbor tiles are outlined in blue
+    Whether or not the red tile is white or black is determined by the the two blue tiles
+    neighboring the green tile.
+- image: slides/slide-08.webp
+  title: Central Question
+  text: |-
+    Central Question
+    Let’s see a quick example.
+    Here are our rules.
+    Rule 1 Rule 2 Rule 3 Rule 4 Rule 5 Rule 6 Rule 7 Rule 8
+
+    So now we can use these rules to update this example. The first three tiles we consider are
+    outlined in blue, so it’s their center tile (outlined in green) that we’re updating.
+
+    What rule do we need to use to update this tile? What color does the rule tell us to
+    make the tile?
+- image: slides/slide-09.webp
+  title: Central Question
+  text: |-
+    Central Question
+    Same rules:
+    Rule 1 Rule 2 Rule 3 Rule 4 Rule 5 Rule 6 Rule 7 Rule 8
+
+    1. Now what rule do we need and what color should we change the center tile to?
+
+    2. What about here?
+- image: slides/slide-10.webp
+  title: Central Question
+  text: |-
+    Central Question
+
+    Now that we know how to read these rules, you’re going to help demonstrate how this
+    works. We want to take this state
+    ”initial state”
+    to our target state
+    ”target state”
+- image: slides/slide-11.webp
+  title: Demonstration
+  text: |-
+    Demonstration
+    Here’s how this is going to work. We’ll need 7 people to be the tiles and and 5 people
+    to be controllers.
+    To start, each of the tiles will have either a white or black piece of paper and the controllers
+    will have one of each. Tiles and controllers will be facing away from eachother.
+    For controllers:
+    For tiles:
+    (1) When you feel a tap, turn to
+    face the tiles and tap the three
+    (1) When you feel a tap, turn to face the
+    tiles you control
+    controllers
+    (2) Read off the update rules to
+    (2) When the controller turns around, you
+    decide whether to place a black
+    should also turn around
+    or white piece of paper in the
+    (3) When I say ”Tiles update!” please turn
+    folder at the feet of your center
+    around and take the paper out of the
+    tile
+    folder in front of you and turn back around
+    (3) Turn around
+- image: slides/slide-12.webp
+  title: Update Rules
+  text: |-
+    Update Rules
+
+    These are our update rules:
+- image: slides/slide-13.webp
+  title: Cellular Automata
+  text: |-
+    Cellular Automata
+    This idea of using these local update rules, everywhere at once, come from a model in
+    theoretical computer science called cellular automata.
+    Intuitively, a cellular automaton (CA) is a
+    system which has some kind of grid where each
+    Formal Definition: ”A cellular automaton
+    tile can be colored and the CA updates every
+    (CA) consists of a discrete N-dimensional array
+    tile simultaneously, according to some set of
+    of sites or cells and a discrete-time local
+    rules. Crucially, the update rule on looks at the
+    update rule ϕ applied to all cells in parallel.”
+    tile it’s trying to update and the tiles right next
+    (Hanson, 2009)
+    to it. It does not have information about the
+    entire grid.
+    Takeaway: No tile knows the global (full-grid) pattern, this is what we mean by simple
+    rules.
+- image: slides/slide-14.webp
+  title: Emergence
+  text: |-
+    Emergence
+    What does this have to do with physics? There are many physical systems in which local
+    rules lead to global behavior. Some examples you might be familiar with are:
+    Ex 1. Wave Propagation
+  videos:
+  - src: video/wave.mp4
+    label: 'Animation: wave propagation'
+    x: 8.742
+    y: 46.107
+    w: 42.836
+    h: 25.384
+  - src: video/diffusion.mp4
+    label: 'Animation: diffusion'
+    x: 68.889
+    y: 46.107
+    w: 20.942
+    h: 37.23
+- image: slides/slide-15.webp
+  title: Magnetic Domain Walls (1/3)
+  text: |-
+    Magnetic Domain Walls (1/3)
+    Ex. 3 Magnetic Domain Walls
+    A magnetic material is made of atoms each of which have something called a magnetic
+    moment, µ. This just means the individual atoms have an arrow, µ, telling us what direction it
+    will tend to point in under a magnetic field.
+    *Note: electrons, protons, and neutrons have a magnetic
+    moment due to their ”spin” which is a quantum property
+    The magnetic domain is just a region of the magnetic material
+    where all the atoms are pointing in the same direction.
+- image: slides/slide-16.webp
+  title: Magnetic Domain Walls (2/3)
+  text: |-
+    Magnetic Domain Walls (2/3)
+    A domain wall is just the shared border of different domains. We can even see how these
+    different domains battle for supremacy under a special microscope.
+
+    Dark regions = µ is ↓
+    White regions = µ is ↑
+
+    ”The animation starts from a demagnetised state and shows the effect of applying an
+    increasing magnetic field in a downwards direction.”
+  videos:
+  - src: video/domain-walls.mp4
+    label: Microscope images of magnetic domains as a downward magnetic field increases
+    x: 17.394
+    y: 30.977
+    w: 16.014
+    h: 42.772
+- image: slides/slide-17.webp
+  title: Relation to Cellular Automata
+  text: |-
+    Relation to Cellular Automata
+    This is something we can model almost perfectly with cellular automata!
+    On the left, is the actual microscope images and on the right is a simulation with a 2D cellular
+    automata called Toom’s Rule.
+  videos:
+  - src: video/domain-walls.mp4
+    label: Microscope images of magnetic domains as a downward magnetic field increases
+    x: 17.394
+    y: 37.464
+    w: 16.014
+    h: 42.772
+  - src: video/toom-rule.mp4
+    label: Simulation of magnetic domains with Toom's rule, a 2D cellular automaton
+    x: 62.57
+    y: 37.468
+    w: 24.057
+    h: 42.768
+- image: slides/slide-18.webp
+  title: Phases of Matter
+  text: |-
+    Phases of Matter
+    Reminder: What is a phase/state of matter?
+    Different phases of matter are distinguished by the ways the atoms are arranged + how they
+    behave together
+    Ex. Solid vs. Liquid vs. Gas
+- image: slides/slide-19.webp
+  title: Magnetic Domain Walls (3/3)
+  text: |-
+    Magnetic Domain Walls (3/3)
+    A domain wall is the shared border between two domains.
+
+    Look at the wall itself:
+    On the top: every atom points ↓
+    On the bottom: every atom points ↑
+    The wall is where the material has to
+    “decide” to switch
+    No single atom made this decision — it
+    emerged from all the local interactions at once.
+- image: slides/slide-20.webp
+  title: Phases of Matter
+  text: |-
+    Phases of Matter
+    What if there was no domain wall?
+    If every atom in the whole material points the same way, the entire system has made a global
+    collective decision. That global decision is what we call a phase.
+
+    Key Idea
+    Two materials are in different phases if their atoms have collectively “decided” something
+    different — and that decision belongs to the whole system at once, not any single atom.
+    So what are all the different decisions a material can make?
+    Classical matter: up or down, solid or liquid — simple global choices
+    Quantum matter can make far stranger collective decisions . . .
+- image: slides/slide-21.webp
+  title: Topological phases of matter
+  text: |-
+    Topological phases of matter
+
+    Current quantum matter research revolves around topological phases of matter.
+    In these phases:
+    1. You can only tell them apart by big-picture observations
+    2. Pro: this makes these phases resistant to change
+    Just like we can use cellular automata for classical phases of matter, we can use quantum
+    celluluar automata for topological phases of matter.
+- image: slides/slide-22.webp
+  title: Takeaways
+  text: |-
+    Takeaways
+
+    3 Main Takeaways
+    (1) Simple local rules can give rise to complex global behavior — this is emergence
+    Cellular automata are a great model for studying this
+
+    (2) Phases of matter are classified by what local rules cannot connect
+    (3) Topological phases require quantum cellular automata — and their robustness makes
+    them promising for real-world applications
+- image: slides/slide-23.webp
+  title: Questions?
+  text: Questions?

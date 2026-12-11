@@ -1,0 +1,39 @@
+{%- comment -%}
+Slide deck viewer. Usage, in any page or post:
+  {% include slide-deck.html deck="quantum-matter" %}
+The deck is read from _data/decks/<deck>.yml.
+Keys: ← → (or click / swipe) to move, F for full screen.
+{%- endcomment -%}
+{%- assign sd = site.data.decks[include.deck] -%}
+{%- assign sd_base = sd.path | relative_url -%}
+{%- assign sd_count = sd.slides | size -%}
+<link rel="stylesheet" href="{{ '/assets/slide-deck/slide-deck.css' | relative_url }}">
+<div class="sd" id="deck-{{ include.deck }}" data-sd tabindex="0" role="region" aria-roledescription="slide deck" aria-label="{{ sd.title | escape }}">
+<div class="sd-stage" data-sd-stage>
+{%- for s in sd.slides %}
+<figure class="sd-slide{% if forloop.first %} is-active{% endif %}" data-sd-slide aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ sd_count }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+<img src="{{ sd_base }}{{ s.image }}" alt="Slide {{ forloop.index }}: {{ s.title | escape }}" width="1920" height="1080"{% if forloop.index > 2 %} loading="lazy"{% endif %}>
+{%- for v in s.videos %}
+<video class="sd-video" data-sd-video src="{{ sd_base }}{{ v.src }}" style="left:{{ v.x }}%;top:{{ v.y }}%;width:{{ v.w }}%;height:{{ v.h }}%" muted loop playsinline disablepictureinpicture preload="none" aria-label="{{ v.label | escape }}"></video>
+<div class="sd-vctl" style="left:{{ v.x }}%;top:calc({{ v.y }}% + {{ v.h }}% + 1%);width:{{ v.w }}%">
+<button type="button" class="sd-vbtn" data-sd-restart aria-label="Restart animation" title="Restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button>
+<button type="button" class="sd-vbtn" data-sd-toggle aria-label="Pause animation" title="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sd-i-pause" d="M8 5v14M16 5v14"/><path class="sd-i-play" d="M7 4.5v15l12-7.5z"/></svg></button>
+</div>
+{%- endfor %}
+<figcaption class="sd-sr">{{ s.text | escape | newline_to_br }}</figcaption>
+</figure>
+{%- endfor %}
+</div>
+<div class="sd-progress" aria-hidden="true"><div class="sd-progress-bar" data-sd-progress style="width:{{ 100.0 | divided_by: sd_count }}%"></div></div>
+<div class="sd-bar">
+<button type="button" class="sd-btn" data-sd-prev aria-label="Previous slide" title="Previous (←)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span class="sd-count" data-sd-count aria-live="polite">1 / {{ sd_count }}</span>
+<button type="button" class="sd-btn" data-sd-next aria-label="Next slide" title="Next (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<span class="sd-spacer"></span>
+{%- if sd.pdf %}
+<a class="sd-btn sd-pdf" href="{{ sd_base }}{{ sd.pdf }}" title="Download the original PDF (animations play in Adobe Acrobat Reader)">PDF</a>
+{%- endif %}
+<button type="button" class="sd-btn" data-sd-fs aria-label="Full screen" title="Full screen (F)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sd-i-enter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="sd-i-exit" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+</div>
+</div>
+<script src="{{ '/assets/slide-deck/slide-deck.js' | relative_url }}" defer></script>

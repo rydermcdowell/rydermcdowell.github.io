@@ -1,0 +1,16 @@
+---
+layout: page
+title: Talks
+permalink: /talks/
+---
+
+{% assign talks = site.pages | where: "talk", true | sort: "date" | reverse %}
+<ul>
+  {% for talk in talks %}
+  <li>
+    <a href="{{ talk.url | relative_url }}">{{ talk.title }}</a>
+    {% if talk.date %} · {{ talk.date | date: "%B %Y" }}{% endif %}
+    {% if talk.description %}<br>{{ talk.description }}{% endif %}
+  </li>
+  {% endfor %}
+</ul>
