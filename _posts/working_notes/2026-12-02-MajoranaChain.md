@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "Majorana Chain - Part 1: Introduction to the Problem [Under Construction]"
+title:  "Majorana Chain - Part 1: Introduction to the Problem"
 date:   2026-12-02 22:57:49 +0000
 categories: jekyll update
 usemathjax: true
