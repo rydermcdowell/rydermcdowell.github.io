@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "Majorana Chain - Part 1: Introduction to the Problem"
+title:  "Majorana Chain - Part 1: Translation Anomaly of an Interacting Majorana Chain"
 date:   2026-12-02 22:57:49 +0000
 categories: jekyll update
 usemathjax: true
@@ -323,12 +323,16 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else buildToc();
 })();
 </script>
+---
+**Note:** This was my final project for a graduate chem QIS course I took in Fall 2026 with Professor David Mazziotti. The submission was a Maple Worksheet which you can download as an .mw file here **Maple worksheet:** [Download the .mw file]({{ '/assets/files/majorana_chain.mw' | relative_url }}){: download=""}. 
 
-# Translation Anomaly of an Interacting Majorana Chain
+This post just adapts the .mw file, but since this was a numerics projects it seems right to give you access to the actual program which ran the numerics.
 
-<p align="center"><i>CHEM 269/369 Final Project  ·  Ryder McDowell</i></p>
+---
 
 **Part 1 of 2.** The experimental application is in [Part 2: A Zero-Bias Peak from Superpartners]({{ '/MajoranaChainApplication/' | relative_url }}).
+
+---
 
 # Overview
 
