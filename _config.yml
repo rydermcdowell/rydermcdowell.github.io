@@ -12,9 +12,7 @@ mode: dark # default theme "dark" | "light"
 author:
   name: Ryder McDowell # author name
   bio: | # tell to the world
-    Math & Physics senior at UChicago<br>
-    Condensed matter theory: topological phases, quantum critical points<br>
-    Quantum information: fault tolerance, topological computing, networks
+   <span style="display: block; position: relative; left: 50%; transform: translateX(-50%); width: min(27rem, 88vw); text-align: justify; hyphens: auto;">Math and Physics senior at UChicago. I am primarily interested in condensed matter theory, especially topological phases and quantum critical points, and in quantum information science, including fault tolerance, topological quantum computing, and quantum networks.</span>
   username: username # general username
   github: github_username # github username
   twitter: twitter_username # twitter username
