@@ -12,7 +12,7 @@ mode: dark # default theme "dark" | "light"
 author:
   name: Ryder McDowell # author name
   bio: | # tell to the world
-      -> Theoretical Physics<br> ->UChicago Math + Physics Senior<br> ->UMD MathQuantum Research Fellow<br> ->Interested in CMT, QIS, and QFT w/ concentration in topological phases 
+   UChicago Math/Physics Senior. Primarily interested in condensed matter theory [topological phases & quantum critical points] and quantum information science [fault tolerance, topological quantum computing, and quantum networks].
   username: username # general username
   github: github_username # github username
   twitter: twitter_username # twitter username
