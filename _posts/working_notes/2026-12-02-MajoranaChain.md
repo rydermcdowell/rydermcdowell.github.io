@@ -20,6 +20,17 @@ usemathjax: true
   -webkit-appearance: none !important;
   pointer-events: none !important;
 }
+.note-body img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 0.75em auto 0;
+  padding: 0.5em;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 4px;
+}
 
 .note-ref {
   display: inline-block;
@@ -77,6 +88,15 @@ usemathjax: true
   visibility: visible !important;
   transform: none;
 }
+
+.dropdown {
+  margin: 1.5em 0;
+  padding: 0.75em 1.25em;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 6px;
+}
+.dropdown summary { cursor: pointer; font-weight: 700; }
+.dropdown[open] summary { margin-bottom: 1em; }
 
 @media print {
   .note-body {
@@ -493,11 +513,32 @@ $$
 The Z-strings make Majoranas on different qubits anticommute.  Then, since $$XY = iZ$$,  we have $$-i\gamma_{2k-1}\gamma_{2k} = Z_{k}$$, so $$P = Z \otimes \cdots \otimes Z$$ is diagonal. This means that parity sectors are basis states with an even or odd number of 1's.
 
 **Translation from braids.**\\
-Borrowing the braid operator from topological quantum computation, $$B_{j} = (1 - \gamma_{j}\gamma_{j+1})/\sqrt{2}$$ of non-Abelian anyon theory [[Ivanov 2001]](#ivanov2001) , we see that it actually sends $$\gamma_{j} \to \gamma_{j+1}$$ and $$\gamma_{j+1} \to -\gamma_{j}$$. Thus, the product $$B_{1}B_{2}\cdots B_{N-1}$$ shifts every Majorana by one and the last picks up $$N - 1$$ signs, $$\gamma_{N} \to -\gamma_{1}$$. So we realize that this is exactly the **twisted** translation $$\tilde{T}$$ and it commutes with $$P$$ because each braid has two $$\gamma$$'s.  Finally, since multiplying by $$\chi = \gamma_{2}\gamma_{3}\cdots \gamma_{N}$$, flips only the sign of $$\gamma_{1}$$, we get the PBC translation **$$T = \chi \tilde{T}$$,** where $$\chi$$ has an *odd* number of $$\gamma$$'s, so $$T$$ is parity-odd.
+Borrowing the braid operator from topological quantum computation,<span class="note"><input type="checkbox" id="note-6" class="note-toggle"><label for="note-6" class="note-ref"></label><span class="note-body">Braiding means physically swapping two Majoranas by moving them around each other, so that their paths through time cross like strands of a braid.<img src="{{ '/assets/img/fig_braiding_qubits.jpg' | relative_url }}" alt="Two Majorana paths crossing to form a braid"> </span></span>
 
+$$
+B_{j} = \frac{1 - \gamma_{j}\gamma_{j+1}}{\sqrt{2}}
+$$
+
+of non-Abelian anyon theory [[Ivanov 2001]](#ivanov2001), we see that it actually sends
+
+$$
+\gamma_{j} \to \gamma_{j+1} \qquad \text{and} \qquad \gamma_{j+1} \to -\gamma_{j}
+$$
+
+Thus, the product $$B_{1}B_{2}\cdots B_{N-1}$$ shifts every Majorana by one and the last picks up $$N - 1$$ signs, $$\gamma_{N} \to -\gamma_{1}$$. We call this the **twisted** translation $$\tilde{T}$$ and it commutes with $$P$$ because each braid has two $$\gamma$$'s (so the two -1's we pick up cancel eachother out).
+
+Finally, since multiplying by $$\chi = \gamma_{2}\gamma_{3}\cdots \gamma_{N}$$ flips only the sign of $$\gamma_{1}$$, we get the PBC translation
+
+$$
+T = \chi \tilde{T}
+$$
+
+where $$\chi$$ has an *odd* number of $$\gamma$$'s, so $$T$$ is parity-odd.
 ## Toolkit: building the operators
 
-These procedures turn the chalkboard objects into matrices. Each block defines one piece, and they must run in order, because later blocks use earlier ones.
+In this dropdown we overview the actual procedures that run in the Maple Worksheet, but to see them all in action you'll need to run worksheet itself. You can find it at the top of this.
+<details class="dropdown" markdown="1">
+<summary>Show the procedures</summary>
 
 ### Basics.
 
@@ -526,112 +567,173 @@ Because $$P$$ is diagonal, its +1 and $$-1$$ entries tell us which basis states 
 ### Spectrum Plots
 
 `ScanSpectrum` repeats this for a list of $$g$$ values and keeps the lowest few levels of each sector. `MakePanel` draws even-parity levels as blue lines and odd-parity levels as red circles, so paired levels appear as circles sitting on lines.
+</details>
 
 ## Checking things work
 
-For $$N = 8$$ (a $$16 \times 16$$ Hilbert space). All numbers printed below should be at the level of machine precision ($$\sim 10^{-15}$$), except the last line, which should be $$O(1)$$.
+We run a few verifying checks on some examples, just to check that everything above is working as expected. In particular, we check a $$N = 8$$ (a $$16 \times 16$$ Hilbert space). Note, that all numbers printed below should be at the level of machine precision (i.e. $$\sim 10^{-15}$$), except the last line, which should be $$O(1)$$. Below is the readout from the Maple Worksheet formatted a bit nicer than on the sheet itself.
 
-```text
-Algebra checks: N = 8 Majoranas (16 x 16 matrices), g/t = 0.5
+**Algebra checks:** $$N = 8$$ Majoranas ($$16 \times 16$$ matrices), $$g/t = 0.5$$
 
-What is checked                 Identity                      Error   Result
-----------------------------------------------------------------------------------
-Majoranas anticommute           {g_i, g_j} = 2 delta_ij     0.0e+00   holds
-T shifts every Majorana (PBC)   T g_j T^-1 = g_(j+1)        5.2e-14   holds
-T~ shifts, with a sign (APBC)   T~ g_N T~^-1 = -g_1         5.2e-14   holds
-T flips fermion parity          {T, P} = 0                  0.0e+00   holds
-T~ keeps fermion parity         [T~, P] = 0                 0.0e+00   holds
-T is a symmetry of H (PBC)      [T, H_PBC] = 0              0.0e+00   holds
-T~ is a symmetry of H (APBC)    [T~, H_APBC] = 0            0.0e+00   holds
-Control: wrong T for APBC       [T, H_APBC] =/= 0           1.1e+01   nonzero, as it should be
-----------------------------------------------------------------------------------
-g_j = gamma_j;  T = translation (PBC);  T~ = twisted translation (APBC);  P = fermion parity
-```
+| What is checked | Identity | Error | Result |
+|:---|:---|:---|:---|
+| Majoranas anticommute | $$\{\gamma_{i}, \gamma_{j}\} = 2\delta_{ij}$$ | $$0$$ | holds |
+| $$T$$ shifts every Majorana (PBC) | $$T\gamma_{j}T^{-1} = \gamma_{j+1}$$ | $$5.2 \times 10^{-14}$$ | holds |
+| $$\tilde{T}$$ shifts, with a sign (APBC) | $$\tilde{T}\gamma_{N}\tilde{T}^{-1} = -\gamma_{1}$$ | $$5.2 \times 10^{-14}$$ | holds |
+| $$T$$ flips fermion parity | $$\{T, P\} = 0$$ | $$0$$ | holds |
+| $$\tilde{T}$$ keeps fermion parity | $$[\tilde{T}, P] = 0$$ | $$0$$ | holds |
+| $$T$$ is a symmetry of $$H$$ (PBC) | $$[T, H_{\text{PBC}}] = 0$$ | $$0$$ | holds |
+| $$\tilde{T}$$ is a symmetry of $$H$$ (APBC) | $$[\tilde{T}, H_{\text{APBC}}] = 0$$ | $$0$$ | holds |
+| Control: wrong $$T$$ for APBC | $$[T, H_{\text{APBC}}] \neq 0$$ | $$11$$ | nonzero |
+
+**Notation:** $$T$$ = translation (PBC), $$\tilde{T}$$ = twisted translation (APBC), $$P$$ = fermion parity.
 
 While in the dropdown above we have an explicit check for the $$N = 8$$ case. You can also quickly check that two steps should behave differently from one i.e. translating by two sites moves a whole fermion, so $$T^{2}$$ should *commute* with $$P$$. Translating all the way round the ring should do nothing at all. Both are quick to check:
 
-```text
-Two-step and full-circle checks: N = 8
+**Two-step and full-circle checks:** $$N = 8$$
 
-What is checked                    Identity           Error   Result
-------------------------------------------------------------------------
-Two steps move a whole fermion     [T^2, P] = 0     0.0e+00   holds
-N steps bring every Majorana home  T^8 = 1          2.1e-13   holds
-------------------------------------------------------------------------
-```
+| What is checked | Identity | Error | Result |
+|:---|:---|:---|:---|
+| Two steps move a whole fermion | $$[T^{2}, P] = 0$$ | $$0$$ | holds |
+| $$N$$ steps bring every Majorana home | $$T^{8} = 1$$ | $$2.1 \times 10^{-13}$$ | holds |
 
-In the [checking things work](#checking-things-work) section you can also try to change the 0.5 in `HP8 := Hchain(Gam8, N8, 1.0, 0.5, 1)` to any value, even 50 or $$-3$$, and re-run the checks. Every identity still holds, because none of them depends on the interaction strength.
+In this section of the Maple Worksheet, you can also try to change the 0.5 in `HP8 := Hchain(Gam8, N8, 1.0, 0.5, 1)` to any value and re-run the checks. You'll find that these identities hold regardless of interaction strength.
 
 # 4. Simulation: PBC vs. APBC Spectra
+In §2 we showed that translation forces every level to have a partner of opposite parity with PBC, but not with APBC. Now we just want to check this numerically.  We predict that:
+- **PBC:** the even and odd spectra are identical **at every interaction strength**.
+- **APBC:** the even and odd spectra differ.
 
-Now we run a short simulation which determines the spectra for an $$N = 10$$ (32 states) ring. We diagonalize the even & odd parity blocks separately and compare their sorted spectra as $$g/t$$ runs from $$-1$$ to $$1$$.
+## 4.1 Splitting the Hamiltonian by Parity
 
-Before running the next block, it might be worth taking a second to reflect and try to guess: with PBC, how many of the 16 even-parity levels should have an odd-parity partner at the same energy? With APBC?
+To compare the two spectra, we first need to separate them. Because $$H$$ commutes with $$P$$ we can split $$H$$ splits into two independent parity blocks. For $$N = 10$$ there are 32 states, which gives one $$16 \times 16$$ block for each parity ([Fig. 5](#fig-blocks)).
 
-```text
-PBC  g/t = -1.00   max|E_even - E_odd| = 7.1e-15   E0(even) =  -5.79003   E0(odd) =  -5.79003
-PBC  g/t =  0.00   max|E_even - E_odd| = 3.6e-15   E0(even) =  -6.15537   E0(odd) =  -6.15537
-PBC  g/t =  1.00   max|E_even - E_odd| = 7.1e-15   E0(even) = -11.05739   E0(odd) = -11.05739
-APBC g/t = -1.00   max|E_even - E_odd| = 5.2e+00   E0(even) =  -4.00000   E0(odd) =  -6.89898
-APBC g/t =  0.00   max|E_even - E_odd| = 1.2e+00   E0(even) =  -5.23607   E0(odd) =  -6.47214
-APBC g/t =  1.00   max|E_even - E_odd| = 5.2e+00   E0(even) =  -7.11961   E0(odd) = -12.32456
-```
+<figure id="fig-blocks" style="text-align: center; margin: 2em 0;">
+  <img src="{{ '/assets/img/figure_parity_blocks.png' | relative_url }}"
+       alt="Nonzero entries of the Hamiltonian, all inside an even-parity block and an odd-parity block"
+       style="max-width: 100%; width: 600px;">
+  <figcaption style="text-align: left;">
+    <b>Figure 5: Parity Blocks.</b> Nonzero matrix elements of \(H\) (\(N = 10\), \(g/t = 0.5\), PBC), with rows and columns sorted by parity. Nothing falls outside the two \(16 \times 16\) blocks, so each parity sector can be diagonalized on its own. That is exactly what <code>SectorSpectra</code> does.
+  </figcaption>
+</figure>
 
-**Why two separate blocks?** Because $$H$$ commutes with $$P$$, it never connects an even-parity state to an odd one. Sorting the basis so that all 16 even states come first makes this visible; we can see every nonzero entry of the $$N = 10$$ Hamiltonian lands inside one of two diagonal blocks.
+Now we diagonalize each block, sort its 16 energies from lowest to highest, and compare the two lists level by level. If every level has a partner, the lists match exactly.
 
-*Figure.* Nonzero matrix elements of $$H$$ ($$N = 10$$, $$g/t = 0.5$$, PBC), with rows and columns sorted by parity. Nothing falls outside the two $$16 \times 16$$ blocks, so each parity sector can be diagonalized on its own. That is exactly what `SectorSpectra` does.
+## 4.2 Comparing the Spectra
 
-*[Figure: plot generated in the Maple worksheet]*
+We do this at $$g/t = -1$$, $$0$$ and $$1$$. The negative value lies in the range of a different phase from the other two (see §1.3), so this lightly tests not only if the pairing is affected by interaction strenght, but also whether it's phase dependent.
 
-*[Figure: plot generated in the Maple worksheet]*
+| Boundary | $$g/t$$ | Largest even–odd difference | $$E_{0}$$ (even) | $$E_{0}$$ (odd) |
+|:---|---:|---:|---:|---:|
+| PBC | $$-1$$ | $$7.1 \times 10^{-15}$$ | $$-5.79003$$ | $$-5.79003$$ |
+| PBC | $$0$$ | $$3.6 \times 10^{-15}$$ | $$-6.15537$$ | $$-6.15537$$ |
+| PBC | $$1$$ | $$7.1 \times 10^{-15}$$ | $$-11.05739$$ | $$-11.05739$$ |
+| APBC | $$-1$$ | $$5.2$$ | $$-4.00000$$ | $$-6.89898$$ |
+| APBC | $$0$$ | $$1.2$$ | $$-5.23607$$ | $$-6.47214$$ |
+| APBC | $$1$$ | $$5.2$$ | $$-7.11961$$ | $$-12.32456$$ |
 
-**Figure 2.** We see the four lowest levels of each parity block. With PBC every red circle (odd) sits exactly on a blue line (even), and the printed differences are on the order of $$10^{-14}$$.  We see that this holds at every $$g$$, from $$g/t = -1$$ to 1 and on both sides of $$g = 0$$, so the pairing is not fine-tuned. However, with APBC the sectors split by $$O(t)$$ and the ground state is unique (at $$g = 0$$: $$E_{0} = -6.472$$ odd vs. $$-5.236$$ even).
+Here $$E_{0}$$ is the lowest energy in each block, and the first column is the largest gap between any of the 16 pairs of levels.
 
-The only difference between the panels is the sign of the few terms crossing the seam. But we see that it removes a pairing that runs through the entire spectrum. A change that small at one place cannot do that energetically, we see that it works here because the pairing is enforced by the symmetry algebra ($$\{T, P\} = 0$$), not by the details of our Hamiltonian, $$H$$. This is the **translation anomaly** made visible.
+With PBC, that gap is about $$10^{-15}$$, which is just rounding error, so all 16 levels are paired at every $$g/t$$ we tried. With APBC, some levels are off by $$1.2$$ or more, so the spectra disagree as expected.
 
-We note that the curves above follow only four levels per sector. Drawing the eight lowest levels of each sector as rungs of a ladder at one interaction strength helps us visualize how the different boundary conditions affect our spcetra.
 
-*[Figure: plot generated in the Maple worksheet]*
+<figure id="fig-spectra" style="text-align: center; margin: 2em 0;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1em;">
+    <img src="{{ '/assets/img/fig_pbc.png' | relative_url }}"
+         alt="Energy levels against g/t with periodic boundaries: every odd-parity circle sits on an even-parity line"
+         style="flex: 1 1 240px; min-width: 0; max-width: 420px; height: auto; margin: 0;">
+    <img src="{{ '/assets/img/fig_apbc.png' | relative_url }}"
+         alt="Energy levels against g/t with antiperiodic boundaries: the odd-parity circles do not follow the even-parity lines"
+         style="flex: 1 1 240px; min-width: 0; max-width: 420px; height: auto; margin: 0;">
+  </div>
+  <figcaption style="text-align: left;">
+    <b>Figure 6: PBC vs. APBC Spectra.</b> We see the three lowest levels of each parity block, for PBC (left) and APBC (right). With PBC every red circle (odd) sits exactly on a blue line (even), and the printed differences are on the order of \(10^{-15}\). We see that this holds at every \(g\), from \(g/t = -1\) to \(1\) and on both sides of \(g = 0\), so the pairing is not fine-tuned. However, with APBC the sectors split by \(O(t)\).
+  </figcaption>
+</figure>
 
-*Figure.* Energy-level ladders at $$g/t = 0.5$$. With PBC (left) every blue (even) rung has a red (odd) rung at exactly the same height. With APBC (right) the two ladders no longer line up. Where a sector has a degenerate level of its own, two rungs sit on top of each other.
+The only difference between the two panels is a minus sign on the few terms that cross the seam: one hopping term and three interaction terms. Everything else in our Hamiltonian $$H$$ is the same. Yet this small change breaks up pairs across the entire spectrum.
 
-Here you can drag the slider to change $$g/t$$ and watch the spectra change. The PBC rungs stay paired at every value, while the APBC rungs never line up.
+**Why does such a small change have such a large effect?** Because the pairs were never the result of the energies happening to line up. If they were, we would expect them to drift apart as we vary $$g/t$$, but with PBC they stay exact at every value. Instead, a single rule, $$\{T, P\} = 0$$, holds every pair together at once. Flipping the sign at the seam changes the translation symmetry from $$T$$ to $$\tilde{T}$$, which commutes with $$P$$, so the rule no longer applies and nothing forces any of the levels to pair. This is the **translation anomaly**. It's the fact that the pairing comes from how translation acts on parity, not from the details of our Hamiltonian $$H$$.
 
-Notbaly, the energy pairing covers every level and every interaction strength, yet disappears when the seam terms change sign i.e. the degeneracy is symmetry enforced, not due to energetics.
+We note that the curves above follow only four levels per sector. Below, we show the eight lowest levels of each sector as rungs of a ladder at one interaction strength to help visualize how the different boundary conditions affect our spcetra.
 
-# 5. The Hidden Supersymmetry
+<figure id="fig-ladders" style="text-align: center; margin: 2em 0;">
+  <img src="{{ '/assets/img/fig_spectra_ladders.png' | relative_url }}"
+       alt="Nonzero entries of the Hamiltonian, all inside an even-parity block and an odd-parity block"
+       style="max-width: 100%; width: 600px;">
+  <figcaption style="text-align: left;">
+    <b>Figure 5: Spectra Ladders.</b> Energy-level ladders at $$g/t = 0.5$$. With PBC (left) every blue (even) rung has a red (odd) rung at exactly the same height. With APBC (right) the two ladders no longer line up. Where a sector has a degenerate level of its own, two rungs sit on top of each other.
+  </figcaption>
+</figure>
+
+In the worksheet their is an interactive version of the figure above, where you can drag the slider to change $$g/t$$ and watch the spectra change. All it really demonstrates is that the PBC rungs stay paired at every value, while the APBC rungs never line up.
+
+# 5. The Supersymmetry Perspective
 
 Ref. [[Hsieh et al. 2016]](#hsieh2016) points out that we can think of this pairing as an "$$N = 2$$" supersymmetry (here $$N$$ counts supercharges, not sites). In short, supersymmetry is a symmetry that exchanges the bosonic and fermionic states of a theory. In a supersymmetric theory, every state with positive energy has a partner of the opposite (boson/fermion) type at the same energy, and no energy can be negative.
 
-If we shift our Hamiltonian $$H$$ so that its eigenvalues are $$\ge 0$$ and define the non-Hermitian supercharge
+If we shift our Hamiltonian $$H$$ so that its eigenvalues are all $$\ge 0$$ and define the non-Hermitian supercharge
 
 $$
 Q = \sqrt{H/2} \cdot T \cdot (1 + P)
 $$
 
-Because $$PT = -TP$$, $$(1 + P)T = T(1 - P)$$, so $$Q^{2} \propto T(1 - P)(1 + P)T = 0$$ and with $$T$$ unitary, $$\{Q, Q^{\dagger}\} = H(1 - P) + H(1 + P) = 2H$$. This is the fundamental relation between the supercharge and the Hamiltonian in supersymmetric theories. We see that $$Q$$ maps each bosonic eigenstate $$\vert n\rangle_{B}$$ to its fermionic partner $$\vert n\rangle_{F} = Q\vert n\rangle_{B}/\sqrt{2E_{n}}$$. The Witten index, the number of bosonic minus fermionic ground states [[Witten 1982]](#witten1982), is therefore zero: the ground state has a superpartner just like every other level [[Hsieh et al. 2016]](#hsieh2016). We check this numerically after the table below.
+Because $$PT = -TP$$, we have
 
-Below, $$Q$$ is built for $$N = 8$$, $$g/t = 0.5$$, with $$\sqrt{H}$$ taken from the eigendecomposition $$H = V\Lambda V^{\dagger}$$
+$$
+(1 + P)T = T(1 - P)
+$$
 
-```text
-Supersymmetry checks: N = 8 Majoranas (16 x 16 matrices), g/t = 0.5, E0 = -6.60555
+so
 
-What is checked                 Identity                      Error   Result
-----------------------------------------------------------------------------------
-Q is nilpotent                  Q^2 = 0                     2.1e-14   holds
-Q and Q^dag rebuild H           {Q, Q^dag} = 2(H - E0)      1.6e-12   holds
-Q changes fermion parity        {P, Q} = 0                  8.6e-15   holds
-----------------------------------------------------------------------------------
-Q = sqrt(H/2) T (1 + P);  Q^dag = its conjugate transpose;  E0 = ground-state energy
-```
+$$
+Q^{2} \propto T(1 - P)(1 + P)T = 0
+$$
 
-Note that even with non-zero error, we see that they are on the order of  machine rounding error. We thus find that the $$N = 2$$ supersymmetry algebra holds exactly on the lattice for a generic interaction strength. Interestingly, in Ref. [[Rahmani et al. 2015a]](#rahmani2015a), by contrast, supersymmetry is *emergent* and appears only at the tricritical point.
+and with $$T$$ unitary,
 
-**How independent is this test?** $$Q^{2} = 0$$ and $$\{Q, Q^{\dagger}\} = 2H$$ follow algebraically from $$\{T, P\} = 0$$, $$[T, H] = 0$$, $$[H, P] = 0$$ and the unitarity of $$T$$, all of which were already verified in §3. So this table confirms our construction of $$Q$$ rather than providing an independent test. Note also that $$Q$$ contains $$\sqrt{H}$$ and is highly non-local, so this supersymmetry is exact but formal: $$Q$$ is not generated by any local operator [[Hsieh et al. 2016]](#hsieh2016).
+$$
+\{Q, Q^{\dagger}\} = \underbrace{H(1 - P)}_{QQ^{\dagger}} + \underbrace{H(1 + P)}_{Q^{\dagger}Q} = 2H
+$$
 
-**Witten index.** If every level comes in an even/odd pair, the parity-weighted sum $$\mathrm{Tr}(P e^{-H}) = \sum_{n} p_{n} \exp(-E_{n})$$ cancels exactly. Dividing by $$\mathrm{Tr}(e^{-H})$$ gives the average parity, which should be 0 for PBC and clearly nonzero for APBC. In particular the ground states contribute one bosonic and one fermionic state, so the Witten index is zero.
+This is the fundamental relation between the supercharge and the Hamiltonian in supersymmetric theories. We see that $$Q$$ maps each bosonic eigenstate $$\vert n\rangle_{B}$$ to its fermionic partner
 
-Expected: about $$10^{-15}$$ for PBC and about 0.92 for APBC (for $$N = 8$$ the APBC ground state is even).
+$$
+\vert n\rangle_{F} = \frac{Q\vert n\rangle_{B}}{\sqrt{2E_{n}}}
+$$
+
+The Witten index, the number of bosonic minus fermionic ground states [[Witten 1982]](#witten1982), is therefore zero: the ground state has a superpartner just like every other level [[Hsieh et al. 2016]](#hsieh2016). We check the algebra of $$Q$$ numerically in the table below, where $$Q$$ is built for $$N = 8$$, $$g/t = 0.5$$.<span class="note"><input type="checkbox" id="note-7" class="note-toggle"><label for="note-7" class="note-ref"></label><span class="note-body">Building $$Q$$ requires the square root of the matrix $$H$$. We diagonalize $$H = V\Lambda V^{\dagger}$$, where $$\Lambda$$ holds the energies and the columns of $$V$$ are the eigenstates, then take the square root of each energy: $$\sqrt{H} = V\sqrt{\Lambda}\,V^{\dagger}$$.</span></span>
+
+**Supersymmetry checks:** $$N = 8$$ Majoranas ($$16 \times 16$$ matrices), $$g/t = 0.5$$, $$E_{0} = -6.60555$$
+
+| What is checked | Identity | Error | Result |
+|:---|:---|:---|:---|
+| $$Q$$ is nilpotent | $$Q^{2} = 0$$ | $$2.1 \times 10^{-14}$$ | holds |
+| $$Q$$ and $$Q^{\dagger}$$ rebuild $$H$$ | $$\{Q, Q^{\dagger}\} = 2(H - E_{0})$$ | $$1.6 \times 10^{-12}$$ | holds |
+| $$Q$$ changes fermion parity | $$\{P, Q\} = 0$$ | $$8.6 \times 10^{-15}$$ | holds |
+
+**Notation:** $$Q = \sqrt{(H - E_{0})/2}\; T\,(1 + P)$$, $$Q^{\dagger}$$ is its conjugate transpose, and $$E_{0}$$ is the ground-state energy.
+
+Note that the errors are not exactly zero, but they are tiny (at most about $$10^{-12}$$) and consistent with rounding error that builds up over many matrix operations. We thus find that the $$N = 2$$ supersymmetry algebra holds on the lattice, up to numerical precision, for a generic interaction strength. Interestingly, in Ref. [[Rahmani et al. 2015a]](#rahmani2015a), by contrast, supersymmetry is *emergent* and appears only at the tricritical point.
+
+**What does this actually tell us?** $$Q^{2} = 0$$ and $$\{Q, Q^{\dagger}\} = 2H$$ follow algebraically from $$\{T, P\} = 0$$, $$[T, H] = 0$$, $$[H, P] = 0$$ and the unitarity of $$T$$, all of which we established earlier. So this table confirms that we built $$Q$$ correctly, rather than giving new evidence for the supersymmetry. Note also that $$Q$$ contains $$\sqrt{H}$$ and is highly non-local, so this supersymmetry is exact but formal i.e. $$Q$$ is not generated by any local operator [[Hsieh et al. 2016]](#hsieh2016).
+
+**Witten index.** If every level comes in an even/odd pair, the parity-weighted sum
+
+$$
+\mathrm{Tr}(P e^{-H}) = \sum_{n} p_{n} e^{-E_{n}}
+$$
+
+cancels exactly. Dividing by $$\mathrm{Tr}(e^{-H})$$ gives the average parity, which should be 0 for PBC and clearly nonzero for APBC. In particular the ground states contribute one bosonic and one fermionic state, so the Witten index is zero. We do some numerical checks in the table below.
+
+**Average parity:** $$\mathrm{Tr}(P e^{-H}) / \mathrm{Tr}(e^{-H})$$ for $$N = 8$$, $$g/t = 0.5$$
+
+| Boundary | Average parity | What it means |
+|:---|:---|:---|
+| PBC | $$-7.58 \times 10^{-17}$$ | levels paired i.e. even and odd cancel |
+| APBC | $$0.9189$$ | no pairing, so one parity dominates |
+
+The PBC value is zero up to rounding error. The APBC value is positive because for $$N = 8$$ the APBC ground state is even.
 
 ## 5.1 Key Takeaways
 
