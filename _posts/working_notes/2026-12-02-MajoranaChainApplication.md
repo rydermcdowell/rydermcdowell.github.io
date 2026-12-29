@@ -310,17 +310,19 @@ else buildToc();
 
 # Overview
 
-**What we need from Part 1.** We study a ring of $$N$$ Majoranas $$\gamma_{j}$$ with a hopping term $$t$$ and an interaction term $$g$$:
+**Review of Part 1.** We do a quick review of the most crucial content covered in Part 1.\\
+
+We study a ring of $$N$$ Majoranas $$\gamma_{j}$$ with a hopping term $$t$$ and an interaction term $$g$$:
 
 $$
 H = -i t \sum_{j=1}^{N} \gamma_{j} \gamma_{j+1} + g \sum_{j=1}^{N} \gamma_{j} \gamma_{j+1} \gamma_{j+2} \gamma_{j+3}
 $$
 
 - Every energy state has a definite fermion parity: "bosonic" (even) or "fermionic" (odd).
-- With periodic boundary conditions (PBC), [translation anticommutes with parity]({{ '/MajoranaChain/' | relative_url }}#2-translation-anticommutes-with-parity). So every bosonic level has a fermionic partner at exactly the same energy. With antiperiodic boundary conditions (APBC), this is no longer guaranteed.
+- With periodic boundary conditions (PBC), [translation anticommutes with parity]({{ '/MajoranaChain/' | relative_url }}#2-translation-anticommutes-with-parity). Which induces that every bosonic level has a fermionic partner at exactly the same energy. With antiperiodic boundary conditions (APBC), this is not guaranteed.
 - An operator $$Q$$, [the supercharge]({{ '/MajoranaChain/' | relative_url }}#5-the-hidden-supersymmetry), maps each bosonic state to its fermionic partner. In particular, it connects the two ground states, $$\vert 0_B\rangle$$ and $$\vert 0_F\rangle$$.
 
-The question still stands of why would anyone really care about this? In particular, why would an experimentalist care?
+The question still stands of why would anyone really care about this? I think it's important to consider theoretical problems with interesting real-world applications. So we walk through the most compelling (to me) application of the ideas discussed in Part 1.
 
 # 1. Tunneling Spectroscopy
 
@@ -330,7 +332,14 @@ In a superconductor with gap $$\Delta$$, there are normally no such states for $
 
 The sketch below is schematic (it is not computed from our model). Outside the superconducting gap ($$\vert eV\vert > \Delta$$) electrons tunnel freely. Inside the gap the conductance is suppressed, unless a zero-energy state is present, which adds a sharp spike at $$V = 0$$.
 
-*[Figure: image in the Maple worksheet]*
+<figure id="fig-bonds" style="text-align: center; margin: 2em 0;">
+  <img src="{{ '/assets/img/fig_tunneling_schematic.png' | relative_url }}"
+       alt="Majorana chain with on-site and inter-site bonds"
+       style="max-width: 100%; width: 600px;">
+  <figcaption>
+    <b>Figure 1: Tunneling Schematic.</b>
+  </figcaption>
+</figure>
 
 # 2. A Zero-Bias Peak in Our Chain
 
