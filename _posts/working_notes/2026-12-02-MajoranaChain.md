@@ -324,7 +324,7 @@ else buildToc();
 })();
 </script>
 ---
-**Note:** This was my final project for a graduate chem QIS course I took in Fall 2026 with Professor David Mazziotti. The submission was a Maple Worksheet which you can download as an .mw file here **Maple worksheet:** [Download the .mw file]({{ '/assets/files/majorana_chain.mw' | relative_url }}){: download=""}. 
+**Note:** This was my final project for a graduate chem QIS course I took in Fall 2026 with Professor David Mazziotti. The submission was a Maple Worksheet which you can download as an .mw file here **Maple worksheet:** [Download the .mw file]({{ '/assets/files/majorana_chain_final.mw' | relative_url }}){: download=""}. 
 
 This post just adapts the .mw file, but since this was a numerics projects it seems right to give you access to the actual program which ran the numerics.
 

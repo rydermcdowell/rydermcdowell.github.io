@@ -306,8 +306,6 @@ else buildToc();
 
 # A Zero-Bias Peak from Superpartners
 
-<p align="center"><i>CHEM 269/369 Final Project  ·  Ryder McDowell</i></p>
-
 **Part 2 of 2.** This post builds on [Part 1: Translation Anomaly of an Interacting Majorana Chain]({{ '/MajoranaChain/' | relative_url }}).
 
 # Overview
