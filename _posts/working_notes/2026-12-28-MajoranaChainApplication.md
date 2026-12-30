@@ -473,7 +473,7 @@ The degenerate superpartners would appear as a zero-bias conductance peak whose 
 
 # 5. Summary
 
-In this post, we looked at why the degeneracy from Part 1 might matter experimentally. The paired ground states would show up as a zero-bias peak in tunneling, and we reproduced the paper's result that its strength falls off only like $$1/N$$, so it should be observable for a small number of wires. 
+In this post, we looked at why the degeneracy from Part 1 could genuinely matter experimentally. The paired ground states would show up as a zero-bias peak in tunneling, and we reproduced the paper's result that its strength falls off only like $$1/N$$, so it should be observable for a small number of wires. 
 
 # References
 
