@@ -4,6 +4,7 @@ title:  "Majorana Chain - Part 2: A Zero-Bias Peak Application "
 date:   2026-12-29 22:58:49 +0000
 categories: jekyll update
 usemathjax: true
+pinned: true
 ---
 <style>
 .note { position: relative; }
