@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "Majorana Chain - Part 2: A Zero-Bias Peak Application "
-date:   2026-12-30s 22:58:49 +0000
+date:   2026-12-29 22:58:49 +0000
 categories: jekyll update
 usemathjax: true
 ---
